@@ -13,6 +13,8 @@ public class cam_controller : MonoBehaviour
     void Awake()
     {
         controls = new InputSystem_Actions();
+
+        Cursor.lockState = CursorLockMode.Confined;
     }
 
     void OnEnable()
