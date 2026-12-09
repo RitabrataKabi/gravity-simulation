@@ -8,6 +8,7 @@ public class cam_controller : MonoBehaviour
 
     private Vector3 movementVector;
     private Vector3 mouseDelta;
+    private float verticalAxis;
 
     void Awake()
     {
@@ -23,12 +24,13 @@ public class cam_controller : MonoBehaviour
     {
         movementVector = controls.Player.Move.ReadValue<Vector2>();
         mouseDelta = controls.Player.Look.ReadValue<Vector2>();
+        verticalAxis = controls.Player.VerticalAxis.ReadValue<float>();
     }
 
     void LateUpdate()
     {
-        transform.position = transform.position + transform.forward * movementVector.y * speed + transform.right * movementVector.x * speed;
+        transform.position = transform.position + transform.forward * movementVector.y * speed + transform.right * movementVector.x * speed + transform.up * verticalAxis * speed;
 
-        transform.rotation = Quaternion.Euler(transform.eulerAngles + new Vector3(mouseDelta.y, mouseDelta.x, 0) * sensitivity);
+        transform.rotation = Quaternion.Euler(transform.eulerAngles + new Vector3(-mouseDelta.y, mouseDelta.x, 0) * sensitivity);
     }
 }
